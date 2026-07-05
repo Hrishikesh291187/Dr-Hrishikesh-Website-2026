@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dr. Hrishikesh B. Vanjari — AI Researcher & Academic</title>
+<meta name="description" content="Assistant Professor at DES Pune University. Researcher in AI, Signal Processing, Compressive Sensing, and Machine Learning for Healthcare. 247 citations, h-index 10."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════════ */
+:root {
+  --ink:       #0E1017;
+  --paper:     #F7F5F0;
+  --warm:      #EDE9E0;
+  --rule:      #D4CEBF;
+  --mid:       #8A8375;
+  --dim:       #B5AFA4;
+  --accent:    #1A3A5C;
+  --accent2:   #2E6DA4;
+  --gold:      #C09A3A;
+  --gold-lt:   #E8C96B;
+  --red:       #8B2335;
+  --green:     #1E5C3A;
+  --white:     #FFFFFF;
+
+  --f-display: 'Instrument Serif', Georgia, serif;
+  --f-body:    'DM Sans', system-ui, sans-serif;
+  --f-mono:    'JetBrains Mono', 'Courier New', monospace;
+
+  --max:       1180px;
+  --gutter:    clamp(1.5rem, 5vw, 4rem);
+}
+
+/* ═══════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ═══════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  background: rgba(247,245,240,0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  font-family: var(--f-display);
+  font-size: 1.05rem;
+  color: var(--accent);
+  letter-spacing: 0.01em;
+}
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+}
+.nav-links a {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mid);
+  transition: color 0.2s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--accent); }
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--accent);
+  color: var(--white) !important;
+  padding: 0.45rem 1.1rem;
+  border-radius: 4px;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  font-weight: 500 !important;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--accent2) !important; }
+
+/* ═══════════════════════════════════════════════
+   HERO — SIGNATURE ELEMENT:
+   Large typographic treatment on warm paper,
+   with a ruled spectral-pattern left column
+═══════════════════════════════════════════════ */
+.hero {
+  min-height: 100svh;
+  padding-top: 58px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Left spectral column */
+.hero-sidebar {
+  background: var(--accent);
+  position: relative;
+  padding: 4rem 2rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2rem;
+  overflow: hidden;
+}
+.hero-sidebar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(255,255,255,0.04) 28px,
+      rgba(255,255,255,0.04) 29px
+    );
+}
+/* Spectral bands — nod to hyperspectral imaging research */
+.spectral-bands {
+  position: absolute;
+  top: 3rem;
+  left: 0;
+  right: 0;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 1.5rem;
+}
+.band {
+  flex: 1;
+  border-radius: 1px;
+  opacity: 0.6;
+}
+.band-1 { background: linear-gradient(90deg, #7B2D8B, #4A1A6E); }
+.band-2 { background: linear-gradient(90deg, #1A4EA8, #0D3580); }
+.band-3 { background: linear-gradient(90deg, #0D8A8A, #0A6060); }
+.band-4 { background: linear-gradient(90deg, #1A8A2A, #0F5C1A); }
+.band-5 { background: linear-gradient(90deg, #C0A020, #8A7010); }
+.band-6 { background: linear-gradient(90deg, #C04020, #8A2A10); }
+.band-7 { background: linear-gradient(90deg, #8A1020, #600818); }
+
+.spectral-label {
+  position: absolute;
+  top: 3rem;
+  right: 0.8rem;
+  font-family: var(--f-mono);
+  font-size: 0.55rem;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.08em;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  padding-top: 8px;
+}
+
+.hero-sidebar-meta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.sidebar-tag {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.sidebar-stat {
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding-top: 1rem;
+}
+.sidebar-stat-num {
+  font-family: var(--f-display);
+  font-size: 2.8rem;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 0.15rem;
+}
+.sidebar-stat-label {
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.6);
+  transition: color 0.2s;
+  letter-spacing: 0.04em;
+}
+.sidebar-link:hover { color: var(--white); }
+.sidebar-link svg { opacity: 0.6; flex-shrink: 0; }
+
+/* Main hero content */
+.hero-main {
+  padding: clamp(3rem, 6vw, 6rem) clamp(2rem, 5vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+.hero-eyebrow {
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+}
+.hero-name {
+  font-family: var(--f-display);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 1.03;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+  letter-spacing: -0.01em;
+}
+.hero-name em {
+  font-style: italic;
+  color: var(--accent2);
+}
+.hero-degree {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--mid);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+}
+.hero-bio {
+  max-width: 560px;
+  font-size: 1rem;
+  color: var(--mid);
+  line-height: 1.75;
+  margin-bottom: 3rem;
+}
+.hero-bio strong { color: var(--ink); font-weight: 500; }
+
+.hero-stats-row {
+  display: flex;
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--rule);
+  flex-wrap: wrap;
+}
+.hstat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.hstat-num {
+  font-family: var(--f-display);
+  font-size: 2.2rem;
+  color: var(--accent);
+  line-height: 1;
+}
+.hstat-label {
+  font-size: 0.65rem;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.htag {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 100px;
+  font-size: 0.7rem;
+  color: var(--mid);
+  letter-spacing: 0.04em;
+  background: var(--warm);
+  transition: all 0.2s;
+}
+.htag:hover {
+  border-color: var(--accent2);
+  color: var(--accent);
+}
+
+/* ═══════════════════════════════════════════════
+   SECTION SCAFFOLDING
+═══════════════════════════════════════════════ */
+section {
+  padding: 6rem var(--gutter);
+}
+.container {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+.section-header {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 3rem;
+  margin-bottom: 4rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--rule);
+  align-items: end;
+}
+.section-index {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  color: var(--dim);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding-top: 0.3rem;
+}
+.section-title {
+  font-family: var(--f-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--ink);
+  line-height: 1.1;
+}
+.section-title em { font-style: italic; color: var(--accent2); }
+.section-sub {
+  font-size: 0.9rem;
+  color: var(--mid);
+  margin-top: 0.5rem;
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════════
+   ABOUT / PROFILE
+═══════════════════════════════════════════════ */
+.about-section { background: var(--white); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 5rem;
+  align-items: start;
+}
+.about-body p {
+  font-size: 0.97rem;
+  color: var(--mid);
+  line-height: 1.85;
+  margin-bottom: 1.25rem;
+}
+.about-body p:last-child { margin-bottom: 0; }
+.about-body strong { color: var(--ink); font-weight: 500; }
+.about-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--rule);
+}
+.panel-block {
+  background: var(--paper);
+  padding: 1.25rem 1.4rem;
+}
+.panel-block h4 {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 0.75rem;
+}
+.panel-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--mid);
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
+}
+.panel-item:last-child { margin-bottom: 0; }
+.panel-item a { color: var(--accent2); transition: color 0.2s; }
+.panel-item a:hover { color: var(--accent); }
+.pi-dot {
+  width: 4px; height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+  margin-top: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   RESEARCH CONTRIBUTIONS
+═══════════════════════════════════════════════ */
+.research-section { background: var(--paper); }
+.research-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--rule);
+}
+.rc-card {
+  background: var(--white);
+  padding: 2.5rem;
+  position: relative;
+  transition: background 0.3s;
+}
+.rc-card:hover { background: var(--warm); }
+.rc-num {
+  font-family: var(--f-display);
+  font-size: 5rem;
+  color: var(--warm);
+  position: absolute;
+  top: 1rem; right: 1.5rem;
+  line-height: 1;
+  font-style: italic;
+  pointer-events: none;
+  transition: color 0.3s;
+}
+.rc-card:hover .rc-num { color: var(--rule); }
+.rc-domain {
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+.rc-title {
+  font-family: var(--f-display);
+  font-size: 1.3rem;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-bottom: 1rem;
+}
+.rc-body {
+  font-size: 0.83rem;
+  color: var(--mid);
+  line-height: 1.75;
+}
+.rc-cite {
+  margin-top: 1.25rem;
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  color: var(--dim);
+  letter-spacing: 0.08em;
+}
+
+/* ═══════════════════════════════════════════════
+   PUBLICATIONS
+═══════════════════════════════════════════════ */
+.pub-section { background: var(--ink); }
+.pub-section .section-title { color: var(--white); }
+.pub-section .section-title em { color: var(--gold-lt); }
+.pub-section .section-index { color: rgba(255,255,255,0.3); }
+.pub-section .section-sub { color: rgba(255,255,255,0.4); }
+.pub-section .section-header { border-bottom-color: rgba(255,255,255,0.1); }
+
+/* Filter tabs */
+.pub-filters {
+  display: flex;
+  gap: 0;
+  margin-bottom: 3rem;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  overflow: hidden;
+  width: fit-content;
+}
+.pub-filter {
+  padding: 0.6rem 1.4rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-family: var(--f-body);
+  transition: all 0.2s;
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+.pub-filter:last-child { border-right: none; }
+.pub-filter.active, .pub-filter:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+.pub-filter.active { font-weight: 500; }
+
+/* Publication lists */
+.pub-group { display: none; }
+.pub-group.active { display: block; }
+
+.pub-sub-heading {
+  font-family: var(--f-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  margin-top: 2.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.pub-sub-heading:first-child { margin-top: 0; }
+
+.pub-item {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  align-items: start;
+}
+.pub-item:last-child { border-bottom: none; }
+.pub-n {
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.2);
+  padding-top: 0.2rem;
+  text-align: right;
+}
+.pub-content {}
+.pub-authors {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 0.25rem;
+}
+.pub-title {
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.45;
+  margin-bottom: 0.35rem;
+}
+.pub-venue {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.45);
+  font-style: italic;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+.pub-badges {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.pb {
+  padding: 0.15rem 0.6rem;
+  border-radius: 3px;
+  font-family: var(--f-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.pb-gold   { background: rgba(192,154,58,0.2); color: var(--gold-lt); }
+.pb-blue   { background: rgba(46,109,164,0.25); color: #7ABAFF; }
+.pb-green  { background: rgba(30,92,58,0.3); color: #6ECFA0; }
+.pb-red    { background: rgba(139,35,53,0.3); color: #F0849B; }
+.pb-grey   { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.4); }
+.pb-award  { background: rgba(192,154,58,0.35); color: var(--gold-lt); border: 1px solid rgba(192,154,58,0.4); }
+
+/* ═══════════════════════════════════════════════
+   EXPERIENCE TIMELINE
+═══════════════════════════════════════════════ */
+.exp-section { background: var(--white); }
+.exp-grid {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 0;
+}
+.exp-year-col {
+  padding-right: 2rem;
+}
+.exp-content-col {
+  border-left: 1px solid var(--rule);
+  padding-left: 3rem;
+}
+.exp-entry {
+  position: relative;
+  padding-bottom: 3.5rem;
+}
+.exp-entry:last-child { padding-bottom: 0; }
+.exp-entry::before {
+  content: '';
+  position: absolute;
+  left: -3.3rem;
+  top: 0.45rem;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--rule);
+  transition: border-color 0.3s;
+}
+.exp-entry:hover::before { border-color: var(--accent2); }
+.exp-year-block {
+  padding-top: 0.3rem;
+  font-family: var(--f-mono);
+  font-size: 0.65rem;
+  color: var(--dim);
+  letter-spacing: 0.1em;
+  text-align: right;
+  line-height: 1.4;
+}
+.exp-role {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+.exp-org {
+  font-size: 0.8rem;
+  color: var(--accent2);
+  margin-bottom: 0.1rem;
+}
+.exp-loc {
+  font-size: 0.75rem;
+  color: var(--dim);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.exp-points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.exp-point {
+  display: flex;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--mid);
+  line-height: 1.6;
+}
+.exp-point::before {
+  content: '›';
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+.exp-intl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(26,58,92,0.06);
+  border: 1px solid rgba(26,58,92,0.15);
+  border-radius: 4px;
+  padding: 0.25rem 0.65rem;
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════════
+   SKILLS
+═══════════════════════════════════════════════ */
+.skills-section { background: var(--warm); }
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule);
+}
+.skill-block {
+  background: var(--paper);
+  padding: 2rem;
+}
+.skill-block:hover { background: var(--white); }
+.skill-cat-name {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.skill-pill {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  font-size: 0.72rem;
+  color: var(--mid);
+  background: var(--white);
+}
+
+/* ═══════════════════════════════════════════════
+   EDUCATION
+═══════════════════════════════════════════════ */
+.edu-section { background: var(--white); }
+.edu-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule);
+}
+.edu-card {
+  background: var(--paper);
+  padding: 2.5rem 2rem;
+  position: relative;
+  transition: background 0.2s;
+}
+.edu-card:hover { background: var(--white); }
+.edu-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.edu-card:hover::before { transform: scaleX(1); }
+.edu-yr {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  color: var(--dim);
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+}
+.edu-deg {
+  font-family: var(--f-display);
+  font-size: 1.4rem;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+}
+.edu-field {
+  font-size: 0.78rem;
+  color: var(--accent2);
+  margin-bottom: 0.4rem;
+  font-weight: 400;
+}
+.edu-inst {
+  font-size: 0.75rem;
+  color: var(--mid);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+.edu-note {
+  font-size: 0.75rem;
+  color: var(--mid);
+  line-height: 1.6;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-style: italic;
+}
+
+/* ═══════════════════════════════════════════════
+   CERTIFICATIONS & IP
+═══════════════════════════════════════════════ */
+.extra-section { background: var(--paper); }
+.extra-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+.cert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.cert-group-label {
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 1rem 0 0.5rem;
+  border-top: 1px solid var(--rule);
+  margin-top: 0.5rem;
+}
+.cert-group-label:first-child { border-top: none; margin-top: 0; padding-top: 0; }
+.cert-item {
+  font-size: 0.8rem;
+  color: var(--mid);
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--warm);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  line-height: 1.4;
+}
+.cert-dot { color: var(--dim); flex-shrink: 0; }
+
+.ip-block {
+  background: var(--ink);
+  color: var(--white);
+  padding: 2.5rem;
+  border-radius: 4px;
+}
+.ip-label {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+.ip-title {
+  font-family: var(--f-display);
+  font-size: 1.2rem;
+  color: var(--white);
+  line-height: 1.4;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+.ip-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.ip-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding-bottom: 0.7rem;
+}
+.ip-key { color: rgba(255,255,255,0.4); }
+.ip-val { color: rgba(255,255,255,0.8); font-family: var(--f-mono); font-size: 0.7rem; }
+.awards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.award-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  align-items: flex-start;
+}
+.award-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+.award-text {
+  font-size: 0.82rem;
+  color: var(--mid);
+  line-height: 1.55;
+}
+.award-text strong { color: var(--ink); font-weight: 500; }
+
+/* ═══════════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════════ */
+.contact-section { background: var(--accent); }
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+.contact-left {}
+.contact-heading {
+  font-family: var(--f-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.contact-heading em { font-style: italic; color: var(--gold-lt); }
+.contact-sub {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+}
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.82rem;
+  transition: all 0.25s;
+}
+.contact-link:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.25);
+  color: var(--white);
+  transform: translateX(6px);
+}
+.cl-icon { font-size: 1rem; flex-shrink: 0; }
+.cl-label { font-size: 0.65rem; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.1em; font-family: var(--f-mono); }
+.cl-val { font-size: 0.82rem; color: rgba(255,255,255,0.7); }
+
+.scholarly-panel {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 2rem;
+}
+.sp-title {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+  margin-bottom: 1.5rem;
+}
+.sp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  font-size: 0.8rem;
+}
+.sp-row:last-child { border-bottom: none; }
+.sp-key { color: rgba(255,255,255,0.4); }
+.sp-val {
+  color: rgba(255,255,255,0.75);
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+}
+.sp-val a { color: rgba(255,255,255,0.75); transition: color 0.2s; }
+.sp-val a:hover { color: var(--gold-lt); }
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+footer {
+  background: #070A0F;
+  padding: 2rem var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.footer-copy {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.25);
+  font-family: var(--f-mono);
+}
+.footer-loc {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.2);
+}
+
+/* ═══════════════════════════════════════════════
+   SCROLL ANIMATIONS
+═══════════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.in { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: 0.05s; }
+.reveal-d2 { transition-delay: 0.12s; }
+.reveal-d3 { transition-delay: 0.19s; }
+.reveal-d4 { transition-delay: 0.26s; }
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 220px 1fr; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .research-grid { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+}
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .hero-sidebar { 
+    padding: 2rem var(--gutter); 
+    flex-direction: row; 
+    gap: 2rem;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .spectral-bands { display: none; }
+  .spectral-label { display: none; }
+  .hero-sidebar-meta { flex-direction: row; flex-wrap: wrap; gap: 1rem; }
+  .sidebar-stat { border-top: none; padding-top: 0; }
+  .sidebar-stat-num { font-size: 2rem; }
+  .section-header { grid-template-columns: 1fr; gap: 0.5rem; }
+  .exp-grid { grid-template-columns: 1fr; }
+  .exp-year-col { display: none; }
+  .exp-content-col { border-left: none; padding-left: 0; }
+  .exp-entry::before { display: none; }
+  .edu-cards { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .extra-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .hero-stats-row { gap: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAVIGATION ══════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Dr. H. B. Vanjari</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="mailto:hrishikesh@outlook.in" class="nav-links nav-cta">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+      Collaborate
+    </a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══════════════════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <!-- Spectral sidebar — visual nod to hyperspectral imaging research -->
+  <div class="hero-sidebar">
+    <div class="spectral-bands" title="Spectral signature — hyperspectral imaging research">
+      <div class="band band-1"></div>
+      <div class="band band-2"></div>
+      <div class="band band-3"></div>
+      <div class="band band-4"></div>
+      <div class="band band-5"></div>
+      <div class="band band-6"></div>
+      <div class="band band-7"></div>
+    </div>
+    <span class="spectral-label">HYPERSPECTRAL · XAI · SIGNAL</span>
+
+    <div class="hero-sidebar-meta">
+      <div class="sidebar-tag">Research impact</div>
+      <div class="sidebar-stat">
+        <div class="sidebar-stat-num">247</div>
+        <div class="sidebar-stat-label">Google Scholar Citations</div>
+      </div>
+      <div class="sidebar-stat">
+        <div class="sidebar-stat-num">10</div>
+        <div class="sidebar-stat-label">h-index</div>
+      </div>
+      <div class="sidebar-stat">
+        <div class="sidebar-stat-num">22+</div>
+        <div class="sidebar-stat-label">Peer-Reviewed Works</div>
+      </div>
+      <div class="sidebar-links">
+        <a href="https://scholar.google.com/citations?user=k8sHkBYAAAAJ" target="_blank" class="sidebar-link">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Google Scholar
+        </a>
+        <a href="https://orcid.org/0000-0003-0357-7027" target="_blank" class="sidebar-link">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M9 12h6"/></svg>
+          ORCID
+        </a>
+        <a href="https://www.linkedin.com/in/hrishikesh-vanjari-963497b7" target="_blank" class="sidebar-link">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://www.researchgate.net/profile/Hrishikesh-Vanjari" target="_blank" class="sidebar-link">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>
+          ResearchGate
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main hero -->
+  <div class="hero-main">
+    <div class="hero-eyebrow">Assistant Professor · DES Pune University</div>
+    <h1 class="hero-name">
+      Dr. <em>Hrishikesh</em><br>B. Vanjari
+    </h1>
+    <div class="hero-degree">PhD · Electronics & Telecommunication Engineering · SPPU, 2024</div>
+    <p class="hero-bio">
+      Researcher at the frontier of <strong>AI, compressive sensing, and signal processing for hearing aids</strong> — with growing reach into computer vision, hyperspectral imaging, and medical AI. 
+      Fifteen years of teaching across national and international institutions, including an appointment at the <strong>Eritrea Institute of Technology</strong>, Asmara.
+      Six papers accepted at <strong>CVCS2026, Norway</strong>; one nominated for Best Paper Award.
+    </p>
+    <div class="hero-stats-row">
+      <div class="hstat">
+        <span class="hstat-num" id="ctr-cit">0</span>
+        <span class="hstat-label">Citations (Scholar)</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num">10</span>
+        <span class="hstat-label">h-index</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num">0.50</span>
+        <span class="hstat-label">FWCI (Scopus)</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num">15+</span>
+        <span class="hstat-label">Years Teaching</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num">1</span>
+        <span class="hstat-label">Govt. Copyright</span>
+      </div>
+    </div>
+    <div class="hero-tags">
+      <span class="htag">Speech Enhancement</span>
+      <span class="htag">Compressive Sensing</span>
+      <span class="htag">Deep Learning</span>
+      <span class="htag">Hyperspectral Imaging</span>
+      <span class="htag">Medical AI</span>
+      <span class="htag">Explainable AI</span>
+      <span class="htag">Graph Neural Networks</span>
+      <span class="htag">Hearing-Aid Technology</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ════════════════════════════════════════════════════ -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-index">§ 01 — Profile</div>
+      <div>
+        <h2 class="section-title">About <em>me</em></h2>
+        <p class="section-sub">Researcher, educator, and bridge between signal theory and real-world impact.</p>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="about-body reveal">
+        <p>
+          I am an interdisciplinary researcher and academic at the <strong>School of Engineering & Technology, DES Pune University</strong>, Pune, India. My PhD research — completed in 2024 — pioneered compressive-sensing-based speech enhancement for hearing aids, a field that unites sparse signal theory, machine learning, and assistive healthcare technology.
+        </p>
+        <p>
+          Over 15 years, I have taught across five NAAC/NBA-accredited engineering colleges in India and held an <strong>international faculty appointment</strong> at the Eritrea Institute of Technology in Asmara, East Africa — one of very few Indian engineering academics to have done so. This cross-cultural experience has deepened my approach to pedagogy, research mentorship, and collaboration.
+        </p>
+        <p>
+          My publication record spans <strong>Scopus, SCI/SCIE, IEEE, Springer, ACM, and Wiley</strong> venues, with 247 Google Scholar citations and an h-index of 10. My most recent journal paper — published in <em>Energy Technology</em> (Wiley, SJR Q2, 2026) — marks an expansion into photovoltaic systems. Six papers accepted at <strong>CVCS2026</strong> in Norway, one nominated for the Best Paper Award, reflect new directions in computer vision, hyperspectral imaging, and explainable AI.
+        </p>
+        <p>
+          I hold a Government of India <strong>copyright (L-90462/2020)</strong> for my doctoral research, and I actively mentor students toward research publication — with co-authored papers now presented at IEEE NE-IECCE 2026 and accepted at CVCS2026.
+        </p>
+      </div>
+      <div class="about-panel reveal reveal-d2">
+        <div class="panel-block">
+          <h4>Contact</h4>
+          <div class="panel-item"><span class="pi-dot"></span> hrishikesh@outlook.in</div>
+          <div class="panel-item"><span class="pi-dot"></span> +91-8983349587</div>
+          <div class="panel-item"><span class="pi-dot"></span> Pune, Maharashtra, India</div>
+        </div>
+        <div class="panel-block">
+          <h4>Current Position</h4>
+          <div class="panel-item"><span class="pi-dot"></span> Asst. Professor, ECE Dept.</div>
+          <div class="panel-item"><span class="pi-dot"></span> DES Pune University</div>
+          <div class="panel-item"><span class="pi-dot"></span> July 2025 – Present</div>
+        </div>
+        <div class="panel-block">
+          <h4>Scholarly Profiles</h4>
+          <div class="panel-item"><span class="pi-dot"></span><a href="https://scholar.google.com/citations?user=k8sHkBYAAAAJ" target="_blank">Google Scholar</a></div>
+          <div class="panel-item"><span class="pi-dot"></span><a href="https://www.scopus.com/authid/detail.uri?authorId=57226597420" target="_blank">Scopus · 57226597420</a></div>
+          <div class="panel-item"><span class="pi-dot"></span><a href="https://orcid.org/0000-0003-0357-7027" target="_blank">ORCID · 0000-0003-0357-7027</a></div>
+          <div class="panel-item"><span class="pi-dot"></span><a href="https://www.researchgate.net/profile/Hrishikesh-Vanjari" target="_blank">ResearchGate</a></div>
+          <div class="panel-item"><span class="pi-dot"></span><a href="https://www.linkedin.com/in/hrishikesh-vanjari-963497b7" target="_blank">LinkedIn</a></div>
+        </div>
+        <div class="panel-block">
+          <h4>Intellectual Property</h4>
+          <div class="panel-item"><span class="pi-dot"></span> Copyright L-90462/2020, Govt. of India</div>
+        </div>
+        <div class="panel-block">
+          <h4>Membership</h4>
+          <div class="panel-item"><span class="pi-dot"></span> Member, IEEE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RESEARCH ═════════════════════════════════════════════════ -->
+<section class="research-section" id="research">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-index">§ 02 — Contributions</div>
+      <div>
+        <h2 class="section-title">Research <em>Focus</em></h2>
+        <p class="section-sub">Four interconnected domains — from acoustic signals to visual spectra, healthcare to infrastructure.</p>
+      </div>
+    </div>
+    <div class="research-grid">
+      <div class="rc-card reveal">
+        <div class="rc-num">I</div>
+        <div class="rc-domain">Hearing Aids · Core PhD Domain</div>
+        <h3 class="rc-title">Compressive Sensing & ML for Speech Enhancement</h3>
+        <p class="rc-body">Pioneered ML-augmented compressive sensing algorithms for real-time noise reduction in hearing aids. Demonstrated measurable SNR and hearing-loss-adaptivity improvements over classical sparse recovery methods. Resulted in 5 Scopus/IEEE/Springer publications and a Government of India copyright.</p>
+        <div class="rc-cite">5 publications · Copyright L-90462/2020 · ~80+ citations across CS/hearing-aid works</div>
+      </div>
+      <div class="rc-card reveal reveal-d1">
+        <div class="rc-num">II</div>
+        <div class="rc-domain">Computer Vision · Hyperspectral Imaging</div>
+        <h3 class="rc-title">Explainable AI & Spectral Reconstruction</h3>
+        <p class="rc-body">Developed XAI frameworks for hyperspectral crop health monitoring using dual spectral–spatial attribution. Extended to image forgery detection (PAMA-Net), deep CNN-based color calibration, and spectral reconstruction from RGB sensors. Six papers at CVCS2026, Norway — one nominated for Best Paper Award.</p>
+        <div class="rc-cite">6 CVCS2026 accepted papers · Best Paper Award nominee</div>
+      </div>
+      <div class="rc-card reveal reveal-d2">
+        <div class="rc-num">III</div>
+        <div class="rc-domain">Healthcare AI · Predictive Systems</div>
+        <h3 class="rc-title">Medical AI & Cloud/Network Intelligence</h3>
+        <p class="rc-body">ML-based predictive resource allocation for cloud computing (50 citations — most-cited work). Cardiac disease diagnosis via hybrid IoT + transfer learning. Diabetes prediction with random forest feature selection. Graph Neural Network approach for enterprise network congestion management.</p>
+        <div class="rc-cite">Most-cited paper: 50 citations · Journal of Electrical Systems, 2023</div>
+      </div>
+      <div class="rc-card reveal reveal-d3">
+        <div class="rc-num">IV</div>
+        <div class="rc-domain">Energy Systems · Emerging Applications</div>
+        <h3 class="rc-title">Photovoltaic Systems & Fault Detection</h3>
+        <p class="rc-body">Advances in photovoltaic–thermal systems (Wiley Energy Technology, SJR Q2, 2026). Image-processing-based dust accumulation estimation and thermal pattern analysis for PV fault detection. ML-based fault detection in electrical machines. Data analytics for solar PV power generation prediction (IEEE NE-IECCE 2026).</p>
+        <div class="rc-cite">Wiley SJR Q2 · 2026 · IEEE NE-IECCE 2026 · CVCS2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PUBLICATIONS ══════════════════════════════════════════════ -->
+<section class="pub-section" id="publications">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-index">§ 03 — Works</div>
+      <div>
+        <h2 class="section-title">Publications & <em>Research Output</em></h2>
+        <p class="section-sub">22+ peer-reviewed works · 247 citations · h-index 10 · Scopus FWCI 0.503</p>
+      </div>
+    </div>
+
+    <div class="pub-filters reveal">
+      <button class="pub-filter active" onclick="showPubs('journals',this)">Journals</button>
+      <button class="pub-filter" onclick="showPubs('cvcs',this)">CVCS2026</button>
+      <button class="pub-filter" onclick="showPubs('conferences',this)">IEEE/ACM/Springer</button>
+      <button class="pub-filter" onclick="showPubs('recent',this)">2026 IEEE NE-IECCE</button>
+    </div>
+
+    <!-- JOURNALS -->
+    <div id="pub-journals" class="pub-group active">
+      <div class="pub-sub-heading">SCI / SCIE & Scopus-Indexed Journals</div>
+
+      <div class="pub-item reveal">
+        <div class="pub-n">01</div>
+        <div class="pub-content">
+          <div class="pub-authors">Vanjari, H.B.</div>
+          <div class="pub-title">Advances in Photovoltaic–Thermal Systems for Improved Electrical and Thermal Performance</div>
+          <div class="pub-venue">Energy Technology (Wiley), Manuscript ID: 8919732. Accepted 2026.</div>
+          <div class="pub-badges"><span class="pb pb-gold">SCI/SCIE</span><span class="pb pb-gold">Scopus</span><span class="pb pb-award">SJR Q2 · 2026</span></div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-n">02</div>
+        <div class="pub-content">
+          <div class="pub-authors">Vanjari, H.B.; Bhandari, S.U.; Kolte, M.T.</div>
+          <div class="pub-title">Enhancement of Speech for Hearing Aid Applications Integrating Adaptive Compressive Sensing with Noise Estimation Based Adaptive Gain</div>
+          <div class="pub-venue">International Journal of Intelligent Systems and Applications in Engineering, 11(7s), 138–157. 2023.</div>
+          <div class="pub-badges"><span class="pb pb-blue">Scopus</span></div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-n">03</div>
+        <div class="pub-content">
+          <div class="pub-authors">Kamble, T.; Deokar, S.; Wadne, V.S.; Vanjari, H.B.; Mange, P.</div>
+          <div class="pub-title">Predictive Resource Allocation Strategies for Cloud Computing Environments Using Machine Learning</div>
+          <div class="pub-venue">Journal of Electrical Systems, 19(2), 68–77. DOI: 10.52783/jes.692. 2023.</div>
+          <div class="pub-badges"><span class="pb pb-blue">Scopus</span><span class="pb pb-award">★ 50 Citations</span></div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-n">04</div>
+        <div class="pub-content">
+          <div class="pub-authors">Vanjari, H.B.; Magar, B.; Kulkarni, R.; Khatavkar, V.; Parhad, S.</div>
+          <div class="pub-title">Predictive Network Congestion Management for Enterprise Systems: A Graph Neural Network Approach with Operational Insights</div>
+          <div class="pub-venue">Journal of Electrical Systems and Information Technology, 12(92), 1–24. 2025.</div>
+          <div class="pub-badges"><span class="pb pb-blue">Scopus</span></div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-n">05</div>
+        <div class="pub-content">
+          <div class="pub-authors">Kuveskar, M.R.; Pawar, S.K.; Pandit, S.V.; Dongre, Y.; Vast, P.P.; Vanjari, H.B.</div>
+          <div class="pub-title">A Hybrid IoT-Enabled Transfer Learning Model for Accurate Diagnosis of Coronary Heart Disease</div>
+          <div class="pub-venue">Journal of Electrical Systems, 20(2s), 1145–1158. 2024.</div>
+          <div class="pub-badges"><span class="pb pb-blue">Scopus</span><span class="pb pb-green">16 Citations</span></div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-n">06</div>
+        <div class="pub-content">
+          <div class="pub-authors">Banait, S.S.; Choudhari, P.; Nagpure, D.; Vanjari, H.B.; Meshram, V.H.</div>
+          <div class="pub-title">Enhancing Numerical Simulations through Advanced Data Analysis in Computational Mathematics</div>
+          <div class="pub-venue">Panamerican Mathematical Journal, 34(2), 20–37. 2024.</div>
+          <div class="pub-badges"><span class="pb pb-blue">Scopus</span></div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-n">07</div>
+        <div class="pub-content">
+          <div class="pub-authors">Gawande, R.M.; Nambiar, S.; Shinde, S.; Sonawane, A.V.; Vanjari, H.B.</div>
+          <div class="pub-title">Machine Learning Approaches for Fault Detection and Diagnosis in Electrical Machines: A Comparative Study of Deep Learning and Classical Methods</div>
+          <div class="pub-venue">Panamerican Mathematical Journal, 34(2), 121–137. 2024.</div>
+          <div class="pub-badges"><span class="pb pb-blue">Scopus</span></div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-n">08</div>
+        <div class="pub-content">
+          <div class="pub-authors">Vanjari, H.B.</div>
+          <div class="pub-title">A Study on Noise Reduction Algorithms for Speech Signal in Hearing Aids</div>
+          <div class="pub-venue">International Journal of Future Generation Communication and Networking, 13(3s), 1191–1196. 2020.</div>
+          <div class="pub-badges"><span class="pb pb-grey">Indexed</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CVCS2026 -->
+    <div id="pub-cvcs" class="pub-group">
+      <div class="pub-sub-heading">CVCS2026 — 13th Colour and Visual Computing Symposium, Gjøvik, Norway · All Accepted</div>
+      <div class="pub-item reveal">
+        <div class="pub-n">09</div>
+        <div class="pub-content">
+          <div class="pub-authors">Vanjari, H.; Kulkarni, R. (First author)</div>
+          <div class="pub-title">Explainable AI for Crop Health Monitoring using Hyperspectral Imaging: A Dual Spectral–Spatial Attribution Framework</div>
+          <div class="pub-venue">CVCS2026, Gjøvik, Norway. Accepted.</div>
+          <div class="pub-badges"><span class="pb pb-award">★ Best Paper Award Nominee</span><span class="pb pb-gold">CVCS2026</span></div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-n">10</div>
+        <div class="pub-content">
+          <div class="pub-authors">Vanjari, H.; Kulkarni, R. (First author)</div>
+          <div class="pub-title">PAMA-Net: Perceptually-Aligned Multi-Domain Attention Network for Robust Image Forgery Detection with Cross-Spectral Attention</div>
+          <div class="pub-venue">CVCS2026, Gjøvik, Norway. Accepted.</div>
+          <div class="pub-badges"><span class="pb pb-gold">CVCS2026</span></div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-n">11</div>
+        <div class="pub-content">
+          <div class="pub-authors">Vanjari, H.; Kulkarni, R. (First author)</div>
+          <div class="pub-title">Perceptually Guided Spectral Reconstruction for Device-Independent Color Calibration Using Deep Convolutional Neural Networks</div>
+          <div class="pub-venue">CVCS2026, Gjøvik, Norway. Accepted.</div>
+          <div class="pub-badges"><span class="pb pb-gold">CVCS2026</span></div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-n">12</div>
+        <div class="pub-content">
+          <div class="pub-authors">Vanjari, H.; Kulkarni, R. (First author)</div>
+          <div class="pub-title">Deep Learning-Based Color Calibration Using Spectral Reconstruction from RGB Sensors</div>
+          <div class="pub-venue">CVCS2026, Gjøvik, Norway. Accepted.</div>
+          <div class="pub-badges"><span class="pb pb-gold">CVCS2026</span></div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-n">13</div>
+        <div class="pub-content">
+          <div class="pub-authors">Kulkarni, R.; Vanjari, H. (Second author)</div>
+          <div class="pub-title">Image Processing-Based Estimation of Dust Accumulation on Solar Panels for Predictive Maintenance</div>
+          <div class="pub-venue">CVCS2026, Gjøvik, Norway. Accepted.</div>
+          <div class="pub-badges"><span class="pb pb-gold">CVCS2026</span></div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-n">14</div>
+        <div class="pub-content">
+          <div class="pub-authors">Kulkarni, R.; Vanjari, H. (Second author)</div>
+          <div class="pub-title">Visual Thermal Pattern Analysis for Automated Fault Detection in Photovoltaic Panels Using Image Processing and Intelligent Classification</div>
+          <div class="pub-venue">CVCS2026, Gjøvik, Norway. Accepted.</div>
+          <div class="pub-badges"><span class="pb pb-gold">CVCS2026</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONFERENCES -->
+    <div id="pub-conferences" class="pub-group">
+      <div class="pub-sub-heading">IEEE / Springer / ACM — Peer-Reviewed Conference Proceedings</div>
+      <div class="pub-item reveal">
+        <div class="pub-n">15</div>
+        <div class="pub-content">
+          <div class="pub-authors">Vanjari, H.; Kolte, M.</div>
+          <div class="pub-title">Comparative Analysis of Compressive Sensing Methods for Speech Enhancement in Hearing Aid Applications</div>
+          <div class="pub-venue">7th IEEE ICSC, Noida, pp. 137–141. DOI: 10.1109/ICSC53193.2021.9673269. 2021.</div>
+          <div class="pub-badges"><span class="pb pb-blue">IEEE</span><span class="pb pb-green">21 Citations</span></div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-n">16</div>
+        <div class="pub-content">
+          <div class="pub-authors">Vanjari, H.B.; Kolte, M.T.; Chopade, N.</div>
+          <div class="pub-title">Hearing Loss Adaptivity of Machine Learning Based Compressive Sensing Speech Enhancement for Hearing Aids</div>
+          <div class="pub-venue">6th IEEE ICCUBEA, Pune, pp. 1–6. DOI: 10.1109/ICCUBEA54992.2022.10011011. 2022.</div>
+          <div class="pub-badges"><span class="pb pb-blue">IEEE</span><span class="pb pb-green">20 Citations</span></div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-n">17</div>
+        <div class="pub-content">
+          <div class="pub-authors">Vanjari, H.B.; Kolte, M.T.</div>
+          <div class="pub-title">Speech Enhancement Techniques in Perspective of Hearing Aid Design</div>
+          <div class="pub-venue">3rd Int'l Conf. on IMMI — Algorithms for Intelligent Systems, Springer, Singapore. DOI: 10.1007/978-981-19-2065-3_15. 2022.</div>
+          <div class="pub-badges"><span class="pb pb-grey">Springer</span><span class="pb pb-green">23 Citations</span></div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-n">18</div>
+        <div class="pub-content">
+          <div class="pub-authors">Vanjari, H.B.; Bhandari, S.U.; Kolte, M.T.</div>
+          <div class="pub-title">Realization of Improvements to Compressive Sensing-Based Speech Enhancement for Hearing Aid Applications</div>
+          <div class="pub-venue">14th IEEE ICCCNT, IIT Delhi. DOI: 10.1109/ICCCNT56998.2023.10307277. 2023.</div>
+          <div class="pub-badges"><span class="pb pb-blue">IEEE</span><span class="pb pb-green">17 Citations</span></div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-n">19</div>
+        <div class="pub-content">
+          <div class="pub-authors">Srivastava, A.; Nalluri, M.; Lata, T.; Sreekanth, N.; Vanjari, H.B.</div>
+          <div class="pub-title">Scaling AI-Driven Solutions for Semantic Search</div>
+          <div class="pub-venue">IEEE PEEIC, pp. 1581–1586. DOI: 10.1109/PEEIC60404.2023.10417464. 2023.</div>
+          <div class="pub-badges"><span class="pb pb-blue">IEEE</span><span class="pb pb-award">★ 42 Citations</span></div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-n">20</div>
+        <div class="pub-content">
+          <div class="pub-authors">Deshpande, A.; Mishra, M.; Joshi, T.; Vanjari, H.B.; Karan, A.</div>
+          <div class="pub-title">An Evaluation of Authentication Technologies for Web-Based Wireless Network Security</div>
+          <div class="pub-venue">IEEE PEEIC, pp. 1637–1642. DOI: 10.1109/PEEIC60404.2023.10417512. 2023.</div>
+          <div class="pub-badges"><span class="pb pb-blue">IEEE</span><span class="pb pb-green">14 Citations</span></div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-n">21</div>
+        <div class="pub-content">
+          <div class="pub-authors">Walke, S.; Nalluri, M.; Lavanya, R.; Vanjari, H.B.</div>
+          <div class="pub-title">Investigating Neural Network-Based Deep Learning Strategies for Real-Time Data Analysis in Machine Learning</div>
+          <div class="pub-venue">IEEE PEEIC, pp. 1643–1648. DOI: 10.1109/PEEIC60404.2023.10417518. 2023.</div>
+          <div class="pub-badges"><span class="pb pb-blue">IEEE</span><span class="pb pb-green">14 Citations</span></div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-n">22</div>
+        <div class="pub-content">
+          <div class="pub-authors">Negi, P.; Dhablia, A.; Vanjari, H.B.; Tamkhade, J.; Ikhar, S.; Shirkande, S.T.</div>
+          <div class="pub-title">Evaluating Feature Selection Methods to Enhance Diabetes Prediction with Random Forest</div>
+          <div class="pub-venue">ACM International Conference Proceeding Series. DOI: 10.1145/3607947.3608022. 2023.</div>
+          <div class="pub-badges"><span class="pb pb-red">ACM</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IEEE NE-IECCE 2026 -->
+    <div id="pub-recent" class="pub-group">
+      <div class="pub-sub-heading">IEEE NE-IECCE 2026 — Presented at NIT Meghalaya, Sohra, India · Pending IEEE Xplore Indexing</div>
+      <div class="pub-item reveal">
+        <div class="pub-n">23</div>
+        <div class="pub-content">
+          <div class="pub-authors">Kulkarni, R.; Rahane, W.; Vanjari, H.B.; Kamble, V.; Khatavkar, V.; Gaddam, S.K.</div>
+          <div class="pub-title">Data Analytics-Based Prediction of Solar Photovoltaic Power Generation and System Performance</div>
+          <div class="pub-venue">2026 IEEE NE-IECCE, NIT Meghalaya. Paper ID: 84. Accepted and presented.</div>
+          <div class="pub-badges"><span class="pb pb-blue">IEEE</span><span class="pb pb-grey">Pending Indexing</span></div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-n">24</div>
+        <div class="pub-content">
+          <div class="pub-authors">Shirbhate, K.; Kulkarni, R.; Vanjari, H.B.</div>
+          <div class="pub-title">Lightweight Cryptography-Based Secure Data Communication for Solar Photovoltaic Power Plants</div>
+          <div class="pub-venue">2026 IEEE NE-IECCE, NIT Meghalaya. Paper ID: 166. Accepted and presented.</div>
+          <div class="pub-badges"><span class="pb pb-blue">IEEE</span><span class="pb pb-grey">Pending Indexing</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EXPERIENCE ════════════════════════════════════════════════ -->
+<section class="exp-section" id="experience">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-index">§ 04 — Career</div>
+      <div>
+        <h2 class="section-title">Academic <em>Experience</em></h2>
+        <p class="section-sub">15+ years across national and international institutions.</p>
+      </div>
+    </div>
+
+    <div class="exp-grid">
+      <div class="exp-year-col">
+        <!-- year labels aligned with entries via grid -->
+        <div style="padding-top: 0.3rem; font-family: var(--f-mono); font-size: 0.65rem; color: var(--dim); text-align: right; line-height: 1.4; margin-bottom: 3.5rem; padding-bottom: 3.5rem;">
+          July 2025<br>Present
+        </div>
+        <div style="padding-top: 0.3rem; font-family: var(--f-mono); font-size: 0.65rem; color: var(--dim); text-align: right; line-height: 1.4; margin-bottom: 3.5rem; padding-bottom: 3.5rem;">
+          Nov 2021<br>July 2023
+        </div>
+        <div style="padding-top: 0.3rem; font-family: var(--f-mono); font-size: 0.65rem; color: var(--dim); text-align: right; line-height: 1.4; margin-bottom: 3.5rem; padding-bottom: 3.5rem;">
+          July 2012<br>July 2025
+        </div>
+        <div style="padding-top: 0.3rem; font-family: var(--f-mono); font-size: 0.65rem; color: var(--dim); text-align: right; line-height: 1.4;">
+          July 2009<br>July 2012
+        </div>
+      </div>
+      <div class="exp-content-col">
+
+        <div class="exp-entry reveal">
+          <div class="exp-role">Assistant Professor</div>
+          <div class="exp-org">Department of Electronics & Communication Engineering</div>
+          <div class="exp-loc">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            DES Pune University, Pune, India
+          </div>
+          <div class="exp-points">
+            <div class="exp-point">Delivering UG and PG courses in AI, Machine Learning, Data Analytics, DSP, and Ethical AI</div>
+            <div class="exp-point">Guiding final-year B.E. and M.E. projects — directly resulting in accepted CVCS2026 and IEEE NE-IECCE 2026 papers</div>
+            <div class="exp-point">Mentoring students in research writing, conference submission, and academic publishing workflows</div>
+            <div class="exp-point">Contributing to curriculum design, program outcomes mapping, and institutional quality assurance</div>
+          </div>
+        </div>
+
+        <div class="exp-entry reveal">
+          <div class="exp-intl-badge">🌍 International Assignment</div>
+          <div class="exp-role">Assistant Professor</div>
+          <div class="exp-org">Department of Electrical & Electronics Engineering</div>
+          <div class="exp-loc">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Eritrea Institute of Technology (EIT), Asmara, East Africa
+          </div>
+          <div class="exp-points">
+            <div class="exp-point">One of very few Indian engineering academics to hold an international faculty appointment in sub-Saharan Africa</div>
+            <div class="exp-point">Delivered undergraduate EEE curriculum in a cross-cultural, resource-constrained academic environment</div>
+            <div class="exp-point">Maintained full research productivity — multiple journal and conference papers published during the assignment</div>
+          </div>
+        </div>
+
+        <div class="exp-entry reveal">
+          <div class="exp-role">Assistant Professor</div>
+          <div class="exp-org">Multiple SPPU-Affiliated Institutions</div>
+          <div class="exp-loc">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            APCOER · Bharati Vidyapeeth COE · NESGI Bhor · Indira COE · SCSCOE Bhor, Pune
+          </div>
+          <div class="exp-points">
+            <div class="exp-point">13 years across five NAAC/NBA-accredited engineering colleges under Savitribai Phule Pune University</div>
+            <div class="exp-point">Core subjects: DSP, Communication Systems, Computer Networks, Power Electronics, Integrated Circuits</div>
+            <div class="exp-point">Supervised undergraduate capstone projects with industry-aligned outcomes; organised AICTE-sponsored FDPs</div>
+            <div class="exp-point">Contributed to NBA/NAAC accreditation documentation and institutional quality processes</div>
+          </div>
+        </div>
+
+        <div class="exp-entry reveal">
+          <div class="exp-role">Lecturer</div>
+          <div class="exp-org">SCSCOE Bhor · Abhinav COE Wadwadi · Indira COE Pune</div>
+          <div class="exp-loc">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            SPPU-Affiliated, Pune Region
+          </div>
+          <div class="exp-points">
+            <div class="exp-point">Delivered foundational courses: Basic Electronics, Signals & Systems, Integrated Circuits</div>
+            <div class="exp-point">Developed strong formative assessment methodologies at the start of a 15+ year academic career</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SKILLS ════════════════════════════════════════════════════ -->
+<section class="skills-section" id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-index">§ 05 — Competencies</div>
+      <div>
+        <h2 class="section-title">Technical <em>Skills</em></h2>
+        <p class="section-sub">Programming, AI/ML, signal processing, vision, analytics, cloud, and generative AI.</p>
+      </div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-block reveal">
+        <div class="skill-cat-name">Programming & Scripting</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">MATLAB</span>
+          <span class="skill-pill">C</span>
+          <span class="skill-pill">C++</span>
+          <span class="skill-pill">Scilab</span>
+          <span class="skill-pill">SQL / MySQL</span>
+        </div>
+      </div>
+      <div class="skill-block reveal reveal-d1">
+        <div class="skill-cat-name">AI / Machine Learning</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Scikit-learn</span>
+          <span class="skill-pill">TensorFlow</span>
+          <span class="skill-pill">Deep Learning</span>
+          <span class="skill-pill">Graph Neural Networks</span>
+          <span class="skill-pill">Transfer Learning</span>
+          <span class="skill-pill">Random Forests</span>
+          <span class="skill-pill">Compressive Sensing</span>
+        </div>
+      </div>
+      <div class="skill-block reveal reveal-d2">
+        <div class="skill-cat-name">Signal Processing</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Speech Enhancement</span>
+          <span class="skill-pill">Noise Reduction</span>
+          <span class="skill-pill">Adaptive Filtering</span>
+          <span class="skill-pill">Sparse Recovery</span>
+          <span class="skill-pill">OFDM / PAPR</span>
+        </div>
+      </div>
+      <div class="skill-block reveal">
+        <div class="skill-cat-name">Computer Vision & XAI</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Hyperspectral Imaging</span>
+          <span class="skill-pill">Spectral Reconstruction</span>
+          <span class="skill-pill">Image Forgery Detection</span>
+          <span class="skill-pill">Grad-CAM</span>
+          <span class="skill-pill">SHAP</span>
+          <span class="skill-pill">LIME</span>
+        </div>
+      </div>
+      <div class="skill-block reveal reveal-d1">
+        <div class="skill-cat-name">Data Analytics & Cloud</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Power BI</span>
+          <span class="skill-pill">Data Visualisation</span>
+          <span class="skill-pill">Statistical Analysis</span>
+          <span class="skill-pill">AWS DevOps</span>
+          <span class="skill-pill">GitHub</span>
+          <span class="skill-pill">CI/CD</span>
+        </div>
+      </div>
+      <div class="skill-block reveal reveal-d2">
+        <div class="skill-cat-name">Generative AI</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Prompt Engineering</span>
+          <span class="skill-pill">ChatGPT</span>
+          <span class="skill-pill">Microsoft Copilot</span>
+          <span class="skill-pill">IBM Gen AI</span>
+          <span class="skill-pill">Google Gemini</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EDUCATION ═════════════════════════════════════════════════ -->
+<section class="edu-section" id="education">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-index">§ 06 — Credentials</div>
+      <div>
+        <h2 class="section-title">Academic <em>Education</em></h2>
+      </div>
+    </div>
+    <div class="edu-cards">
+      <div class="edu-card reveal">
+        <div class="edu-yr">March 2024</div>
+        <div class="edu-deg">Doctor of Philosophy</div>
+        <div class="edu-field">Electronics & Telecommunication Engineering</div>
+        <div class="edu-inst">Pimpri Chinchwad College of Engineering, Savitribai Phule Pune University (SPPU), Pune</div>
+        <div class="edu-note">"Compressive Sensing based Noise Reduction Algorithm in Hearing Aids for Speech Enhancement" · 5 publications · Copyright L-90462/2020</div>
+      </div>
+      <div class="edu-card reveal reveal-d1">
+        <div class="edu-yr">March 2013  ·  CGPA: 7.07/10</div>
+        <div class="edu-deg">Master of Engineering</div>
+        <div class="edu-field">Electronics & Telecommunication Engineering</div>
+        <div class="edu-inst">Modern College of Engineering, Pune University, Pune</div>
+        <div class="edu-note">"SLM with PAPR Reduction & Error Correction in OFDM" — applied signal processing for wireless communications</div>
+      </div>
+      <div class="edu-card reveal reveal-d2">
+        <div class="edu-yr">June 2009  ·  60%</div>
+        <div class="edu-deg">Bachelor of Engineering</div>
+        <div class="edu-field">Electronics & Telecommunication Engineering</div>
+        <div class="edu-inst">Sir Visvesvaraya Institute of Technology, Nashik, Pune University</div>
+        <div class="edu-note">"Interactive Voice Control System in Museum" — First Prize, inter-college project exhibition, Beed (2008)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AWARDS & IP ═══════════════════════════════════════════════ -->
+<section class="extra-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-index">§ 07 — Recognition</div>
+      <div>
+        <h2 class="section-title">Awards & <em>Intellectual Property</em></h2>
+      </div>
+    </div>
+    <div class="extra-grid">
+      <div>
+        <div class="awards-list">
+          <div class="award-item reveal">
+            <div class="award-icon">⭐</div>
+            <div class="award-text"><strong>Best Paper Award Nomination — CVCS2026</strong>, Gjøvik, Norway. First-author paper: "Explainable AI for Crop Health Monitoring using Hyperspectral Imaging: A Dual Spectral–Spatial Attribution Framework."</div>
+          </div>
+          <div class="award-item reveal">
+            <div class="award-icon">🏆</div>
+            <div class="award-text"><strong>Most-Cited Work:</strong> "Predictive Resource Allocation for Cloud Computing using ML" (Journal of Electrical Systems, 2023) — <strong>50 citations</strong>. Second most-cited: "Scaling AI-Driven Solutions for Semantic Search" (IEEE PEEIC, 2023) — <strong>42 citations</strong>.</div>
+          </div>
+          <div class="award-item reveal">
+            <div class="award-icon">📈</div>
+            <div class="award-text"><strong>247 Google Scholar citations · h-index 10 · i10-index 10</strong> with sustained citation growth from 2023–2025. Scopus FWCI of 0.503 — above field average.</div>
+          </div>
+          <div class="award-item reveal">
+            <div class="award-icon">🌍</div>
+            <div class="award-text"><strong>International Faculty Appointment</strong> at Eritrea Institute of Technology (EIT), Asmara, East Africa — one of very few Indian engineering academics to hold such a position.</div>
+          </div>
+          <div class="award-item reveal">
+            <div class="award-icon">🥇</div>
+            <div class="award-text"><strong>First Prize</strong> — Inter-collegiate Project Exhibition: "Interactive Voice Control System in Museum," Beed, 2008.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="ip-block reveal">
+          <div class="ip-label">Government of India — Copyright Registration</div>
+          <div class="ip-title">"Compressive Sensing based Noise Reduction Algorithm in Hearing Aids for Speech Enhancement"</div>
+          <div class="ip-rows">
+            <div class="ip-row"><span class="ip-key">Registration No.</span><span class="ip-val">L-90462/2020</span></div>
+            <div class="ip-row"><span class="ip-key">Diary No.</span><span class="ip-val">1365/2020CO/L</span></div>
+            <div class="ip-row"><span class="ip-key">Date</span><span class="ip-val">17 March 2020</span></div>
+            <div class="ip-row"><span class="ip-key">Authority</span><span class="ip-val">Copyright Office, Ministry of Commerce & Industry</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ════════════════════════════════════════════════════ -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-left reveal">
+        <h2 class="contact-heading">Open to <em>collaboration</em> & opportunity</h2>
+        <p class="contact-sub">I welcome research collaborations, postdoctoral inquiries, interdisciplinary projects, journal review invitations, and academic discussions in AI, signal processing, and related domains.</p>
+        <div class="contact-links">
+          <a href="mailto:hrishikesh@outlook.in" class="contact-link">
+            <span class="cl-icon">✉</span>
+            <div>
+              <div class="cl-label">Email</div>
+              <div class="cl-val">hrishikesh@outlook.in</div>
+            </div>
+          </a>
+          <a href="tel:+918983349587" class="contact-link">
+            <span class="cl-icon">☎</span>
+            <div>
+              <div class="cl-label">Phone</div>
+              <div class="cl-val">+91-8983349587</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/hrishikesh-vanjari-963497b7" target="_blank" class="contact-link">
+            <span class="cl-icon">in</span>
+            <div>
+              <div class="cl-label">LinkedIn</div>
+              <div class="cl-val">hrishikesh-vanjari-963497b7</div>
+            </div>
+          </a>
+          <a href="https://scholar.google.com/citations?user=k8sHkBYAAAAJ" target="_blank" class="contact-link">
+            <span class="cl-icon">◎</span>
+            <div>
+              <div class="cl-label">Google Scholar</div>
+              <div class="cl-val">247 citations · h-index 10</div>
+            </div>
+          </a>
+          <a href="https://www.researchgate.net/profile/Hrishikesh-Vanjari" target="_blank" class="contact-link">
+            <span class="cl-icon">RG</span>
+            <div>
+              <div class="cl-label">ResearchGate</div>
+              <div class="cl-val">profile/Hrishikesh-Vanjari</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="reveal reveal-d2">
+        <div class="scholarly-panel">
+          <div class="sp-title">Scholarly Identifiers</div>
+          <div class="sp-row">
+            <span class="sp-key">Google Scholar</span>
+            <span class="sp-val"><a href="https://scholar.google.com/citations?user=k8sHkBYAAAAJ" target="_blank">k8sHkBYAAAAJ ↗</a></span>
+          </div>
+          <div class="sp-row">
+            <span class="sp-key">Scopus Author ID</span>
+            <span class="sp-val"><a href="https://www.scopus.com/authid/detail.uri?authorId=57226597420" target="_blank">57226597420 ↗</a></span>
+          </div>
+          <div class="sp-row">
+            <span class="sp-key">ORCID</span>
+            <span class="sp-val"><a href="https://orcid.org/0000-0003-0357-7027" target="_blank">0000-0003-0357-7027 ↗</a></span>
+          </div>
+          <div class="sp-row">
+            <span class="sp-key">ResearchGate</span>
+            <span class="sp-val"><a href="https://www.researchgate.net/profile/Hrishikesh-Vanjari" target="_blank">Hrishikesh-Vanjari ↗</a></span>
+          </div>
+          <div class="sp-row">
+            <span class="sp-key">h-index (Scholar)</span>
+            <span class="sp-val">10</span>
+          </div>
+          <div class="sp-row">
+            <span class="sp-key">i10-index</span>
+            <span class="sp-val">10</span>
+          </div>
+          <div class="sp-row">
+            <span class="sp-key">Scopus Citations</span>
+            <span class="sp-val">50</span>
+          </div>
+          <div class="sp-row">
+            <span class="sp-key">FWCI (Scopus)</span>
+            <span class="sp-val">0.503</span>
+          </div>
+          <div class="sp-row">
+            <span class="sp-key">Copyright</span>
+            <span class="sp-val">L-90462/2020</span>
+          </div>
+          <div class="sp-row">
+            <span class="sp-key">IEEE Membership</span>
+            <span class="sp-val">Member</span>
+          </div>
+          <div class="sp-row">
+            <span class="sp-key">Languages</span>
+            <span class="sp-val">English · Hindi · Marathi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-copy">© 2026 Dr. Hrishikesh B. Vanjari, PhD — DES Pune University</div>
+  <div class="footer-loc">Pune, Maharashtra, India</div>
+</footer>
+
+<!-- ══ SCRIPTS ═══════════════════════════════════════════════════ -->
+<script>
+/* Scroll reveal */
+const reveals = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }});
+}, { threshold: 0.08 });
+reveals.forEach(el => ro.observe(el));
+
+/* Counter animation */
+function animCount(el, target, dur) {
+  const start = performance.now();
+  function tick(now) {
+    const p = Math.min((now - start) / dur, 1);
+    el.textContent = Math.floor(p * target);
+    if (p < 1) requestAnimationFrame(tick);
+    else el.textContent = target;
+  }
+  requestAnimationFrame(tick);
+}
+const ctrEl = document.getElementById('ctr-cit');
+const ctrObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) { animCount(ctrEl, 247, 1600); ctrObs.disconnect(); }
+}, { threshold: 0.5 });
+ctrObs.observe(ctrEl);
+
+/* Publication tab filter */
+function showPubs(id, btn) {
+  document.querySelectorAll('.pub-group').forEach(g => g.classList.remove('active'));
+  document.querySelectorAll('.pub-filter').forEach(b => b.classList.remove('active'));
+  document.getElementById('pub-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* Nav active link highlighting */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
